@@ -283,6 +283,9 @@ fn run(verbose: bool) -> Result<()> {
         current_speaker_id: speaker_id,
         preferred_output_id: preferred_output_id.or_else(|| output_id.clone()),
         current_output_id: output_id,
+        lock_delay: cfg.lock_delay,
+        delay_samples: cfg.delay_samples,
+        current_delay_samples: cfg.delay_samples,
     }));
 
     let (cmd_tx, cmd_rx) = crossbeam_channel::unbounded::<EngineCommand>();
